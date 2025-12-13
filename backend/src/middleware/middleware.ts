@@ -28,3 +28,4 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     res.sendStatus(401);
   }
 }
+export default requireAuth;

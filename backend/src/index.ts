@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import authRouter from "./routes/auth.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import requireAuth from "./middleware/middleware.js";
 
 
 
@@ -26,10 +27,15 @@ app.use(
 app.get("/", (req, res) => {
   res.send("Working fine!");
 });
+app.get("/me", requireAuth, (req, res) => {
+  res.json({
+    userId: req.user,
+  });
+});
 
-app.use("/auth", authRouter )
+app.use("/auth", authRouter)
 
 
-app.listen(5000, () => {
-    console.log("Server running on port 3000");
+app.listen(4000, () => {
+  console.log("Server running on port 4000");
 });
